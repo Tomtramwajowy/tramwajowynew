@@ -1,0 +1,12 @@
+[
+ {
+  "author": "Herbatnik",
+  "date": "2011-07-26T01:56:06",
+  "content": "Jak to \"brak napięcia, brak hamulców\"? Toć Citadisy są budowane zodnie z myślą: 24V aku, 24V ładowania, padnie napięcie, idzie przetwornica i ładowanie ale pokładowe 24V zostaje, sterowanie jest wciąż obecne, prędkość wytraci się elektrodynamicznie na oporniku zastępczym hamowania (zamiast rekuperacji pójdzie ciepło przez opór prosto w niebo). Kurde, to nie produkty Konstalu, gdzie puszczanie, przepuszczanie czy niezałączenie to po prostu coś, z czym trzeba się liczyć. Sam Alstom już do czegoś zobowiązuje...\n\nNaprawdę niski Citadis odmówił Ci załączenia hamowania przy zaniku napięcia w sieci?"
+ },
+ {
+  "author": "Sosq",
+  "date": "2011-07-26T09:09:12",
+  "content": "Odmówił hamowania lub było baaaardzo słabe. Ewentualnie tylko bębnowe zadziałały i musiałem szynowymi trochę poklikać na wszelki wypadek. A brak napięcia pojawił się tuz po przejechaniu pod przerywaczem."
+ }
+]

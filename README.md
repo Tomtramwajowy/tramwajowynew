@@ -25,12 +25,20 @@ Projekt był testowany na Hugo 0.147.7 (domyślna wersja na Cloudflare Pages) or
 
    ```
    pip install markdownify
-   python tools/wp2hugo.py eksport.xml
+   python tools/wp2hugo.py eksport.xml --pages
    ```
 
-   Skrypt zapisuje wpisy do `content/posts/`, zatwierdzone komentarze do `data/comments/`, a także nazwy kategorii i tagów. Adresy mailowe, adresy IP i strony autorów komentarzy nie są przenoszone. Szkice, prywatne wpisy, pingbacki i niezatwierdzone komentarze są pomijane. Strony statyczne (np. Kontakt) skrypt tylko wypisuje na koniec, bo łatwiej je przepisać ręcznie. Skróty typu `[gallery]` nie są przenoszone, skrypt ostrzega, w których wpisach wystąpiły.
+   Skrypt zapisuje wpisy do `content/posts/`, zatwierdzone komentarze do `data/comments/`, a także nazwy kategorii i tagów. Adresy mailowe, adresy IP i strony autorów komentarzy nie są przenoszone. Szkice, prywatne wpisy, pingbacki i niezatwierdzone komentarze są pomijane. Przy opcji `--pages` zapisuje też strony statyczne (Kontakt, Polityka cookies) do `content/`. Z wpisów usuwa stare skrypty reklamowe Google. Skróty typu `[gallery]` nie są przenoszone, skrypt ostrzega, w których wpisach wystąpiły.
 3. Skopiuj folder `wp-content/uploads` ze starego serwera do `static/wp-content/uploads/`. Dzięki temu zdjęcia we wpisach i stare linki do zdjęć działają bez zmian.
 4. Sprawdź lokalnie: `hugo server`.
+
+## Stan migracji (eksport z 29.11.2026)
+
+Przeniesiono 987 wpisów, 853 komentarze, 3 kategorie, 162 tagi oraz strony Kontakt i Polityka cookies. Wszystkie stare adresy wpisów (`/nazwa.html`) zgadzają się z nowymi. Do sprawdzenia ręcznie:
+
+- 4 wpisy używały skrótu `[gallery]`, którego skrypt nie przenosi: `brak-slow`, `tramwaje-nie-jezdzily`, `wypadek`, `z-tego-moze-byc-ciaza`.
+- Zdjęcia: wpisy odwołują się do ok. 134 plików z `wp-content/uploads` (trzeba je skopiować ze starego serwera, patrz wyżej) oraz do ok. 370 zdjęć na zewnętrznych serwisach (imageshack, wp.pl, Flickr, Facebook). Część z nich może już nie istnieć, a linki z Facebooka wygasają.
+- Tekst polityki cookies jest przeniesiony bez zmian i opisuje reklamy oraz statystyki, których nowy blog nie używa. Warto go skrócić.
 
 ## Konfiguracja
 

@@ -1,0 +1,10 @@
+---
+title: "Podsłyszane"
+date: 2014-05-31T23:49:08
+category: ["w-irlandii"]
+---
+
+Niedawno w MPK w Częstochowie rozgorzała dyskusja na temat badania alkomatem kierowców i motorniczych. Podobno taki test bodzie w godność kierowcy i nie powinien być wykonywany na podstawie przypuszczenia. I u nas też pojawił się problem lub dyskusja lub nie wiem jak to inaczej nazwać.   
+Jakiś czas temu zwolniony został motorniczy w Dublinie. Przyszedł rano, zrobiono test no i niestety wypadł pozytywnie czyli negatywnie dla niego. Krążyły plotki, że limit przekroczył trzykrotnie. Było aż tak źle, że do domu pojechał taksówką. Dodam, że limit w Irlandii to 0,5 promila a jeszcze dwa lata temu było 0,8 promila.   
+Ale do rzeczy. Kiedyś na przerwie siedziałem obok dwóch kolegów którzy zajmują się sprawi innych kolegów, tacy przedstawiciele pracowników w kontaktach z zarządem. Ów dwaj poruszyli temat zwolnionego za alkohol. Dyskusja dotyczyła linii obrony jaką przedstawią, bo próbują przywrócić zwolnionego do służby. Tłumaczenie będzie następujące: W dzień wolny, późnym popołudniem pan od grafików zadzwonił do "A" i poprosił czy ten mógłby przyjść na dzień następny na rano do pracy. "A" w tym czasie był z małżonką na zakupach, później obiadokolacja z lampką wina. Małżonka podobno miała pretensje, że przyjął pracę na dzień następny, gdyż wyjście to miała już jakiś czas temu zaplanowane. Na dzień następny zjawił się rano o 6 na zajezdni dwadzieścia minut przed rozpoczęciem, podpisał listę obecności i wtedy kierownik poprosił go o badanie. Jak już wspominałem wyszło jak wyszło. No i tutaj panowie twierdzą, że "A" się nie ukrywał, że sądził, że jest zdolny do pracy, przyszedł dużo przed planowym rozpoczęciem i nie protestował przed badaniem. Nie naraził nikogo na jakiekolwiek zagrożenie, jedynie siebie (przecież został przyłapany i nie miał jak nikogo narazić ;) )  
+Co z tej historii wyniknie, zobaczymy. Jeśli by się udało przywrócić go do pracy to ja już nie wiem za co tutaj można zwolnić pracownika.

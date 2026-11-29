@@ -1,0 +1,9 @@
+---
+title: "Zapobiegamy uszkodzeniom opon"
+date: 2012-11-21T20:50:55
+category: ["w-polsce"]
+---
+
+Zapobiegamy uszkodzeniom opon
+
+Zajmijmy się głównie uszkodzeniami mechanicznymi powstałymi w wyniku użytkowania opony. Prawie co druga awaria ogumienia następuje na skutek zbyt niskiego ciśnienia w kole. Taka sytuacja może doprowadzić do tragicznego w skutkach wypadku. Podstawowy warunek to eksploatacja ogumienia zgodna z warunkami określonymi przez producenta pojazdu, w szczególności ciśnieniem dopasowanym do obciążenia pojazdu i warunków na drodze. Ciśnienie należy mierzyć przynajmniej raz na dwa tygodnie i przed każdym wyjazdem w daleką trasę. Ważne jest regularnie sprawdzanie stanu ogumienia i usuwanie inwazyjnych elementów. Kamyki, gwoździe, odłamki blach i inne ostre przedmioty jakie wbiły się w bieżnik albo znalazły się w jego rowkach w efekcie doprowadzą do uszkodzenia [opony](http://www.oponyfelgi.pl) jeżeli nie zareagujemy na czas. Do ich usuwania nie należy używać ostrych przedmiotów, takich jak nóż czy śrubokręt, ponieważ mogą one dodatkowo uszkodzić gumę. Jazda z metalowymi przedmiotami w oponie jest dodatkowo bardzo niebezpieczna. W czasie mocnego hamowania elementy te mogą zaczepić się o wgłębienie nawierzchni i na chwilę zablokować koło mimo systemu ABS. Trwałość ogumienia zależy w dużym stopniu od sposobu prowadzenia pojazdu. Niestety na stan nawierzchni dróg wpływu nie mamy, to możemy omijać uszkodzone miejsca i nierówności, względnie ograniczać prędkość przy takich przejazdach. W trakcie parkowania powinniśmy się starać nie najeżdżać kołem na krawężnik, by nie doprowadzić do przecięcia opony. Jeżeli już musimy to zrobić starajmy się wjeżdżać na krawężnik czołową częścią koła a nie bokiem. Pamiętajmy również o okresowej wymianie [opon](http://www.oponyfelgi.pl) i o tym że opony zarówno te letnie jak i te zimowe, nie sprawdzają się w każdych warunkach i nie można ich używać przez cały rok.

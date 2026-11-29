@@ -1,0 +1,3 @@
+---
+title: "strajk w Dublinie"
+---

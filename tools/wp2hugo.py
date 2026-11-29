@@ -10,13 +10,13 @@ i zapisuje:
   data/comments/<slug>.json          zatwierdzone komentarze (tylko autor, data, treść i odpowiedź na)
 
 Adresy mailowe, IP i strony autorów komentarzy NIE są przenoszone.
-Szkice i wpisy prywatne są pomijane. Strony statyczne (Kontakt itp.) są tylko wypisywane
-na koniec, bo zwykle łatwiej przepisać je ręcznie.
+Szkice i wpisy prywatne są pomijane. Strony statyczne (Kontakt itp.) są wypisywane na koniec,
+a z opcją --pages zapisywane do content/<slug>.md (nadpisują istniejące pliki o tych nazwach).
 
 Użycie:
   pip install markdownify
   python tools/wp2hugo.py eksport.xml            # z katalogu projektu Hugo
-  python tools/wp2hugo.py eksport.xml --out .. --site-host tramwajowy.pl
+  python tools/wp2hugo.py eksport.xml --out .. --site-host tramwajowy.pl --pages
 """
 import argparse
 import html
@@ -95,16 +95,31 @@ def convert_body(text, site_host, warnings, slug):
     host = re.escape(site_host)
     text = re.sub(r"(https?:)?//(www\.)?%s/wp-content/uploads/" % host, "/wp-content/uploads/", text)
 
+    text = text.replace("&nbsp;", " ").replace("\xa0", " ")
+
+    # stare skrypty reklamowe (AdSense) nie mają sensu na nowej stronie
+    def drop_ads(m):
+        if re.search(r"google_ad|adsbygoogle|googlesyndication", m.group(0), re.I):
+            dropped.append(slug)
+            return ""
+        return m.group(0)
+    dropped = []
+    text = re.sub(r"<script\b.*?</script>", drop_ads, text, flags=re.I | re.S)
+    if dropped:
+        warnings.append("%s: usunięto skrypt reklamowy Google" % slug)
+
+    # iframe, video, audio, script i tabele zostają jako surowy HTML. Chowamy je przed
+    # dalszą obróbką, żeby nie dostały dodatkowych <br /> w środku.
+    raws = []
+    def keep_raw(m):
+        raws.append(m.group(0))
+        return "@@RAW%d@@" % (len(raws) - 1)
+    text = RAW_BLOCKS.sub(keep_raw, text)
+
     text = wpautop(text)
 
     more = "@@WPMORE@@"
     text = re.sub(r"<!--\s*more\s*-->", "\n\n<p>%s</p>\n\n" % more, text, flags=re.I)
-
-    raws = []
-    def keep_raw(m):
-        raws.append(m.group(0))
-        return "<p>@@RAW%d@@</p>" % (len(raws) - 1)
-    text = RAW_BLOCKS.sub(keep_raw, text)
 
     markdown = markdownify(text, heading_style="ATX", bullets="-", escape_asterisks=False,
                            escape_underscores=False)
@@ -126,6 +141,8 @@ def main():
     ap.add_argument("export", help="plik eksportu WordPressa (.xml)")
     ap.add_argument("--out", default=".", help="katalog projektu Hugo (domyślnie bieżący)")
     ap.add_argument("--site-host", default="tramwajowy.pl", help="domena bloga (do adresów zdjęć)")
+    ap.add_argument("--pages", action="store_true",
+                    help="zapisz też strony statyczne (np. Kontakt) do content/<slug>.md")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -136,6 +153,7 @@ def main():
     posts = {}
     skipped = {"szkice/prywatne": 0, "pingi": 0, "niezatwierdzone komentarze": 0}
     pages = []
+    page_files = {}
     warnings = []
     terms = {"category": {}, "tag": {}}
     used_slugs = set()
@@ -146,7 +164,11 @@ def main():
         status = item.findtext(wp("status"))
         title = (item.findtext("title") or "").strip()
         if ptype == "page" and status == "publish":
-            pages.append((title, unquote(item.findtext(wp("post_name")) or "")))
+            page_slug = safe_name(unquote(item.findtext(wp("post_name")) or "") or title)
+            pages.append((title, page_slug))
+            page_files[page_slug] = "---\ntitle: %s\n---\n\n%s" % (
+                yaml_str(title or page_slug),
+                convert_body(item.findtext(content_encoded) or "", args.site_host, warnings, page_slug))
             continue
         if ptype != "post":
             continue
@@ -224,6 +246,10 @@ def main():
     for slug, text in posts.items():
         (pdir / (slug + ".md")).write_text(text, encoding="utf-8")
 
+    if args.pages:
+        for slug, text in page_files.items():
+            (out / "content" / (slug + ".md")).write_text(text, encoding="utf-8")
+
     for kind, mapping in terms.items():
         for nice, name in mapping.items():
             d = out / "content" / kind / safe_name(nice)
@@ -236,7 +262,7 @@ def main():
         if v:
             print("Pominięto (%s): %d" % (k, v))
     if pages:
-        print("\nStrony statyczne do ręcznego przeniesienia (nie zostały zapisane):")
+        print("\nStrony statyczne (%s):" % ("zapisane" if args.pages else "NIE zapisane, użyj --pages"))
         for title, slug in pages:
             print("  - %s (%s)" % (title, slug))
     if warnings:

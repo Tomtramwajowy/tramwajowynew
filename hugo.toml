@@ -62,8 +62,18 @@ disableKinds = ["taxonomy"]
 
   # Opcjonalne: nowe komentarze przez Giscus (komentarze trzymane w GitHub Discussions).
   # Bez "repo" formularz się nie wyświetla, a stare komentarze nadal są widoczne.
-  [params.giscus]
-    repo = ""
-    repoId = ""
-    category = ""
-    categoryId = ""
+  <script src="https://giscus.app/client.js"
+        data-repo="Tomtramwajowy/tramwajowynew"
+        data-repo-id="R_kgDOWAn39g"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWAn39s4DMRKE"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>

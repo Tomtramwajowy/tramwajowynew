@@ -1,0 +1,2 @@
+{{- $months := slice "sty" "lut" "mar" "kwi" "maj" "cze" "lip" "sie" "wrz" "paź" "lis" "gru" -}}
+<div class="when"><span class="d">{{ .Format "02" }}</span><span class="m">{{ index $months (sub (int .Month) 1) }} {{ .Format "2006" }}</span></div>

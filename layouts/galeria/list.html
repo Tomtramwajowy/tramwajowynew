@@ -1,0 +1,41 @@
+{{ define "main" }}
+<main>
+  <p class="board-title">Galeria</p>
+  {{ with site.Data.galeria }}
+  <div class="gallery">
+    {{ range . }}
+    {{ $img := resources.Get (printf "galeria/%s" .file) }}
+    {{ if not $img }}{{ errorf "Brak pliku assets/galeria/%s (data/galeria.yaml)" .file }}{{ end }}
+    {{ $thumb := $img.Fill "400x400 q80" }}
+    {{ $big := $img.Resize "1600x q82" }}
+    <a class="tile" href="{{ $big.RelPermalink }}" data-caption="{{ .caption }}">
+      <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .caption }}" loading="lazy">
+      {{ with .caption }}<div class="cap">{{ . }}</div>{{ end }}
+    </a>
+    {{ end }}
+  </div>
+  {{ else }}
+  <p class="empty">Galeria jest jeszcze pusta.</p>
+  {{ end }}
+  <dialog id="lb" aria-label="Powiększenie zdjęcia"><img alt=""><p></p></dialog>
+</main>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+  (function () {
+    var d = document.getElementById('lb');
+    if (!d || !d.showModal) return;
+    var img = d.querySelector('img'), cap = d.querySelector('p');
+    document.querySelectorAll('.gallery a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        img.src = a.href; img.alt = a.dataset.caption || '';
+        cap.textContent = a.dataset.caption || '';
+        d.showModal();
+      });
+    });
+    d.addEventListener('click', function () { d.close(); });
+  })();
+</script>
+{{ end }}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<main>
+  <p class="board-title">Ostatnie kursy</p>
+  {{ $pager := .Paginate (where site.RegularPages "Type" "posts") }}
+  {{ range $pager.Pages }}
+  {{ partial "entry.html" . }}
+  {{ else }}
+  <p class="empty">Na razie nie ma tu żadnych wpisów.</p>
+  {{ end }}
+  {{ partial "pager.html" . }}
+</main>
+{{ end }}

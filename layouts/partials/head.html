@@ -1,0 +1,23 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := site.Title }}
+{{- if and (not .IsHome) .Title }}{{ $title = printf "%s – %s" .Title site.Title }}{{ end }}
+<title>{{ $title }}</title>
+{{- $desc := site.Params.tagline }}
+{{- if and .IsPage (eq .Type "posts") }}{{ $desc = .Summary | plainify | htmlUnescape | truncate 160 }}{{ end }}
+<meta name="description" content="{{ $desc }}">
+{{- /* Cloudflare Pages podaje /wpis.html jako /wpis, więc adres kanoniczny bez .html */}}
+<link rel="canonical" href="{{ strings.TrimSuffix ".html" .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ strings.TrimSuffix ".html" .Permalink }}">
+<meta name="color-scheme" content="light dark">
+{{ range .AlternativeOutputFormats -}}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{ end -}}
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

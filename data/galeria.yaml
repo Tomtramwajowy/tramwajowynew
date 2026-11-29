@@ -1,0 +1,6 @@
+# Zdjęcia do galerii. Pliki leżą w assets/galeria/.
+# Kolejność tutaj = kolejność na stronie; pierwsze 6 trafia też do panelu bocznego.
+- file: cropped-foto13.jpg
+  caption: Tory
+- file: tory.jpg
+  caption: Rozjazd

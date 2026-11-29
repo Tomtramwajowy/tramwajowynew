@@ -1,0 +1,8 @@
+<div class="entry">
+  {{ partial "datebox.html" .Date }}
+  <div>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Summary | plainify | htmlUnescape | truncate 230 }}</p>
+    <a class="more" href="{{ .RelPermalink }}">Czytaj dalej →</a>
+  </div>
+</div>

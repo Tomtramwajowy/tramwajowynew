@@ -1,0 +1,27 @@
+{{- $slug := .File.ContentBaseName -}}
+{{- $list := slice -}}
+{{- with site.Data.comments }}{{ with index . $slug }}{{ $list = . }}{{ end }}{{ end -}}
+{{- $g := site.Params.giscus -}}
+{{ if or $list (and $g $g.repo) }}
+<section class="comments">
+  {{ if $list }}
+  <h3>Komentarze ({{ len $list }})</h3>
+  {{ range $list }}
+  <div class="comment">
+    <div class="who"><b>{{ .author }}</b>{{ with .reply_to }} → {{ . }}{{ end }} · {{ (time .date).Format "02-01-2006" }}</div>
+    <p>{{ .content }}</p>
+  </div>
+  {{ end }}
+  {{ else }}
+  <h3>Komentarze</h3>
+  {{ end }}
+
+  {{ if and $g $g.repo }}
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ $g.repo }}" data-repo-id="{{ $g.repoId }}"
+    data-category="{{ $g.category }}" data-category-id="{{ $g.categoryId }}"
+    data-mapping="pathname" data-reactions-enabled="0" data-input-position="top"
+    data-theme="preferred_color_scheme" data-lang="pl" crossorigin="anonymous" async></script>
+  {{ end }}
+</section>
+{{ end }}

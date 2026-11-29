@@ -1,0 +1,17 @@
+{{ define "main" }}
+<main>
+  <article>
+    <a class="more back" href="/">← Wszystkie wpisy</a>
+    <h1>{{ .Title }}</h1>
+    <div class="byline">
+      {{ partial "datebox.html" .Date }}
+      <span class="meta">{{ site.Title }}</span>
+    </div>
+    <div class="body">
+      {{ .Content }}
+    </div>
+    <div class="sig">Opublikowano {{ .Date.Format "02-01-2006" }}</div>
+    {{ partial "comments.html" . }}
+  </article>
+</main>
+{{ end }}

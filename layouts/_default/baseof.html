@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pl">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+{{ partial "header.html" . }}
+
+<div class="wrap layout">
+  <div class="content" id="tresc">
+{{ block "main" . }}{{ end }}
+  </div>
+{{ partial "sidebar.html" . }}
+</div>
+
+{{ partial "footer.html" . }}
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,58 @@
+{{- $icon := `<svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46.25" fill="none" stroke="currentColor" stroke-width="7.5"/><rect x="27" y="26.5" width="46.3" height="7.7" rx="3.5" fill="currentColor"/><rect x="45.6" y="30" width="9.2" height="48.6" rx="4" fill="currentColor"/></svg>` | safeHTML }}
+<aside class="side">
+
+  <nav class="box menubox" aria-label="Menu">
+    <h3>{{ $icon }}Menu</h3>
+    <ul class="menu">
+      {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+
+  {{ with site.Data.galeria }}
+  <section class="box">
+    <h3>{{ $icon }}Z galerii</h3>
+    <div class="thumbs">
+      {{ range first 6 . }}
+      {{ $img := resources.Get (printf "galeria/%s" .file) }}
+      {{ if not $img }}{{ errorf "Brak pliku assets/galeria/%s (data/galeria.yaml)" .file }}{{ end }}
+      {{ $t := $img.Fill "240x240 q80" }}
+      <a class="tile" href="/galeria/"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ .caption }}" loading="lazy"></a>
+      {{ end }}
+    </div>
+    <a class="all" href="/galeria/">Cała galeria →</a>
+  </section>
+  {{ end }}
+
+  {{ with site.Params.polecane }}
+  <section class="box">
+    <h3>{{ $icon }}Czytam i polecam</h3>
+    <ul class="lines">
+      {{ range $i, $p := . }}
+      <li><a href="{{ $p.url }}" target="_blank" rel="noopener"><span class="no">{{ add $i 1 }}</span><span><span class="nm">{{ $p.name }}</span>{{ with $p.desc }}<span class="ds">{{ . }}</span>{{ end }}</span></a></li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ if or site.Params.instagram site.Params.facebook }}
+  <section class="box">
+    <h3>{{ $icon }}Zajrzyj na pokład</h3>
+    <div class="social">
+      {{ with site.Params.instagram }}
+      <a class="ig" href="{{ . }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      {{ end }}
+      {{ with site.Params.facebook }}
+      <a class="fb" href="{{ . }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M13.2 19v-6.4h2.1l.4-2.5h-2.5V8.5c0-.7.3-1.2 1.3-1.2h1.3V5.1c-.2 0-1-.1-1.9-.1-1.9 0-3.1 1.1-3.1 3.2v1.9H8.7v2.5h2.1V19z" fill="#1877f2"/></svg>
+        Facebook
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+</aside>

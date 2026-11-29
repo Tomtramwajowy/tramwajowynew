@@ -1,0 +1,69 @@
+baseURL = "https://tramwajowy.pl/"
+languageCode = "pl"   # starsze wersje Hugo (np. domyślna na Cloudflare Pages)
+locale = "pl"         # nowsze wersje Hugo (od 0.158)
+defaultContentLanguage = "pl"
+title = "Tramwajowy.pl"
+timeZone = "Europe/Dublin"
+
+# Kategorie i tagi pod tymi samymi adresami co w WordPressie (/category/..., /tag/...).
+# Strony spisu wszystkich kategorii/tagów nie są potrzebne.
+disableKinds = ["taxonomy"]
+
+[taxonomies]
+  category = "category"
+  tag = "tag"
+
+# Adresy wpisów jak na starym blogu: https://tramwajowy.pl/niecierpliwa.html
+[permalinks.page]
+  posts = "/:slugorcontentbasename"
+
+[uglyURLs]
+  posts = true   # daje plik /nazwa-wpisu.html zamiast /nazwa-wpisu/index.html
+
+[pagination]
+  pagerSize = 4
+  path = "page"
+
+[markup.goldmark.renderer]
+  unsafe = true   # wpisy z WordPressa mogą zawierać surowy HTML (np. osadzone filmy)
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[menus]
+  [[menus.main]]
+    name = "Blog"
+    url = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Galeria"
+    url = "/galeria/"
+    weight = 2
+  [[menus.main]]
+    name = "Kontakt"
+    url = "/kontakt/"
+    weight = 3
+  [[menus.main]]
+    name = "Polityka cookies"
+    url = "/polityka-cookies/"
+    weight = 4
+
+[params]
+  tagline   = "Sygnał do odjazdu podrywa nawet paralityka do biegu"
+  instagram = "https://www.instagram.com/tramwajowy.pl"
+  facebook  = "https://www.facebook.com/tramwajowypl/"
+
+  # Opcjonalne: lista "Czytam i polecam". Bez wpisów sekcja się nie wyświetla.
+  # Odkomentuj i dodaj kolejne bloki [[params.polecane]], żeby ją włączyć.
+  # [[params.polecane]]
+  #   name = "Nazwa strony"
+  #   url  = "https://adres-strony.pl"
+  #   desc = "krótki opis"
+
+  # Opcjonalne: nowe komentarze przez Giscus (komentarze trzymane w GitHub Discussions).
+  # Bez "repo" formularz się nie wyświetla, a stare komentarze nadal są widoczne.
+  [params.giscus]
+    repo = ""
+    repoId = ""
+    category = ""
+    categoryId = ""

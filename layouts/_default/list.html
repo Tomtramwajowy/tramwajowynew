@@ -1,0 +1,11 @@
+{{/* Lista wpisów danej kategorii lub tagu (/category/..., /tag/...) */}}
+{{ define "main" }}
+<main>
+  <p class="board-title">{{ .Title }}</p>
+  {{ $pager := .Paginate .Pages }}
+  {{ range $pager.Pages }}
+  {{ partial "entry.html" . }}
+  {{ end }}
+  {{ partial "pager.html" . }}
+</main>
+{{ end }}

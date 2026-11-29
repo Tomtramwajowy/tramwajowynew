@@ -1,0 +1,4 @@
+# Przekierowania dla Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/redirects/)
+# Stary kanał RSS z WordPressa -> kanał Hugo, żeby czytniki RSS dalej działały.
+/feed /index.xml 301
+/feed/ /index.xml 301

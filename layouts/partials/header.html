@@ -1,0 +1,14 @@
+<header class="site">
+  <div class="wrap head-inner">
+    <a class="logo" href="{{ "/" | relURL }}">
+      <img src="/img/logo.png" width="56" height="56" alt="">
+      {{ site.Title }}
+    </a>
+    <p class="tagline">{{ site.Params.tagline }}</p>
+    <nav class="top" aria-label="Menu">
+      {{ range site.Menus.main }}{{ if ne .Name "Polityka cookies" }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+      {{ end }}{{ end }}
+    </nav>
+  </div>
+</header>

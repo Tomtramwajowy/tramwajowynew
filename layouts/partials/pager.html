@@ -1,0 +1,7 @@
+{{ with .Paginator }}{{ if gt .TotalPages 1 }}
+<div class="pager">
+  {{ if .HasPrev }}<a href="{{ .Prev.URL }}">← Nowsze wpisy</a>{{ else }}<span></span>{{ end }}
+  <span>Strona {{ .PageNumber }} z {{ .TotalPages }}</span>
+  {{ if .HasNext }}<a href="{{ .Next.URL }}">Starsze wpisy →</a>{{ else }}<span></span>{{ end }}
+</div>
+{{ end }}{{ end }}

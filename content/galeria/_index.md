@@ -1,0 +1,4 @@
+---
+title: "Galeria"
+outputs: ["HTML"]
+---

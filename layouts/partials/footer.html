@@ -1,0 +1,8 @@
+<footer class="site">
+  <div class="wrap">
+    <span class="fl"><img src="/img/logo.png" width="26" height="26" alt="">© {{ site.Title }}</span>
+    <span>
+      {{- range $i, $m := where site.Menus.main "Name" "in" (slice "Kontakt" "Polityka cookies") }}{{ if $i }} · {{ end }}<a href="{{ $m.URL }}">{{ $m.Name }}</a>{{ end -}}
+    </span>
+  </div>
+</footer>

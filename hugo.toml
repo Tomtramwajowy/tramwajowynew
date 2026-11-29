@@ -1,4 +1,4 @@
-baseURL = "https://tramwajowy.pl/"
+baseURL = "https://www.tramwajowy.pl/"
 languageCode = "pl"   # starsze wersje Hugo (np. domyślna na Cloudflare Pages)
 locale = "pl"         # nowsze wersje Hugo (od 0.158)
 defaultContentLanguage = "pl"

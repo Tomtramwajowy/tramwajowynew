@@ -65,7 +65,7 @@ disableKinds = ["taxonomy"]
   [params.giscus]
 
 
-    repo = "Tomtramwajowy/tramwajowynew"
-    repoId = "R_kgDOWAn39g"
-    category = "Announcements"
-    categoryId = "DIC_kwDOWAn39s4DMRKE"
+    #repo = "Tomtramwajowy/tramwajowynew"
+    #repoId = "R_kgDOWAn39g"
+    #category = "Announcements"
+    #categoryId = "DIC_kwDOWAn39s4DMRKE"

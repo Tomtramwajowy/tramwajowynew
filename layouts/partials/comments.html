@@ -1,26 +1,15 @@
-{{- $slug := .File.ContentBaseName -}} {{- $list := slice -}} {{- with site.Data.comments }}{{ with index . $slug }}{{ $list = . }}{{ end }}{{ end -}} {{- $c := site.Params.cusdis -}} {{- $g := site.Params.giscus -}} {{- $f := site.Params.disfora -}} {{- $useDisfora := and $f $f.enabled -}} {{- $d := site.Params.disqus -}} {{- $useDisqus := and (not $useDisfora) $d $d.shortname -}} {{- $useCusdis := and (not $useDisfora) (not $useDisqus) $c $c.appId -}} {{- $useGiscus := and (not $useDisfora) (not $useDisqus) (not $useCusdis) $g $g.repo -}} {{ if or $list $useDisfora $useDisqus $useCusdis $useGiscus }}
-{{ if $list }}
-Komentarze ({{ len $list }})
-{{ range $list }}
-{{ .author }}{{ with .reply_to }} → {{ . }}{{ end }} · {{ (time .date).Format "02-01-2006" }}
-{{ .content }}
-
-{{ end }} {{ else }}
-Komentarze
-{{ end }} {{ if $useDisfora }}
-Dodaj komentarz
-{{ else if $useDisqus }}
-Dodaj komentarz
-{{ else if $useCusdis }} {{- /* Cusdis: komentarze bez logowania (pseudonim + e-mail), każdy czeka na Twoje zatwierdzenie. Identyfikator wątku to nazwa wpisu, więc nie zmieni się razem z adresem domeny. */}}
-Dodaj komentarz
-{{ else if $useGiscus }} {{ end }}
-{{ end }}
-
-<!--{{- $slug := .File.ContentBaseName -}}
+{{- $slug := .File.ContentBaseName -}}
 {{- $list := slice -}}
 {{- with site.Data.comments }}{{ with index . $slug }}{{ $list = . }}{{ end }}{{ end -}}
+{{- $c := site.Params.cusdis -}}
 {{- $g := site.Params.giscus -}}
-{{ if or $list (and $g $g.repo) }}
+{{- $f := site.Params.disfora -}}
+{{- $useDisfora := and $f $f.enabled -}}
+{{- $d := site.Params.disqus -}}
+{{- $useDisqus := and (not $useDisfora) $d $d.shortname -}}
+{{- $useCusdis := and (not $useDisfora) (not $useDisqus) $c $c.appId -}}
+{{- $useGiscus := and (not $useDisfora) (not $useDisqus) (not $useCusdis) $g $g.repo -}}
+{{ if or $list $useDisfora $useDisqus $useCusdis $useGiscus }}
 <section class="comments">
   {{ if $list }}
   <h3>Komentarze ({{ len $list }})</h3>
@@ -34,7 +23,38 @@ Dodaj komentarz
   <h3>Komentarze</h3>
   {{ end }}
 
-  {{ if and $g $g.repo }}
+  {{ if $useDisfora }}
+  <h3 style="margin-top:28px">Dodaj komentarz</h3>
+  <div data-disfora-comments></div>
+  <script src="https://disfora.com/public/disfora.js" async></script>
+  {{ else if $useDisqus }}
+  <h3 style="margin-top:28px">Dodaj komentarz</h3>
+  <div id="disqus_thread"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = {{ .Permalink }};
+      this.page.identifier = {{ $slug }};
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://{{ $d.shortname }}.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  {{ else if $useCusdis }}
+  {{- /* Cusdis: komentarze bez logowania (pseudonim + e-mail), każdy czeka na Twoje zatwierdzenie.
+         Identyfikator wątku to nazwa wpisu, więc nie zmieni się razem z adresem domeny. */}}
+  <h3 style="margin-top:28px">Dodaj komentarz</h3>
+  <div id="cusdis_thread"
+    data-host="{{ $c.host | default "https://cusdis.com" }}"
+    data-app-id="{{ $c.appId }}"
+    data-page-id="{{ $slug }}"
+    data-page-url="{{ .Permalink }}"
+    data-page-title="{{ .Title }}"
+    data-lang="pl"></div>
+  <script async defer src="{{ $c.host | default "https://cusdis.com" }}/js/cusdis.es.js"></script>
+  {{ else if $useGiscus }}
   <script src="https://giscus.app/client.js"
     data-repo="{{ $g.repo }}" data-repo-id="{{ $g.repoId }}"
     data-category="{{ $g.category }}" data-category-id="{{ $g.categoryId }}"
@@ -42,4 +62,4 @@ Dodaj komentarz
     data-theme="preferred_color_scheme" data-lang="pl" crossorigin="anonymous" async></script>
   {{ end }}
 </section>
-{{ end }}-->
+{{ end }}

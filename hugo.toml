@@ -1,4 +1,4 @@
-baseURL = "https://www.tramwajowy.pl/"
+baseURL = "https://tramwajowy.pl/"
 languageCode = "pl"   # starsze wersje Hugo (np. domyślna na Cloudflare Pages)
 locale = "pl"         # nowsze wersje Hugo (od 0.158)
 defaultContentLanguage = "pl"
@@ -60,12 +60,26 @@ disableKinds = ["taxonomy"]
   #   url  = "https://adres-strony.pl"
   #   desc = "krótki opis"
 
- # Opcjonalne: nowe komentarze przez Giscus (komentarze trzymane w GitHub Discussions).
+  # Opcjonalne: komentarze przez Disfora (https://disfora.com). Zmień na true po dodaniu domeny w panelu Disfora.
+  # Ma pierwszeństwo przed pozostałymi systemami, a stare komentarze są widoczne zawsze.
+  [params.disfora]
+    enabled = true
+
+  # Opcjonalne: komentarze przez Disqus (https://disqus.com). Wpisz "shortname" swojej strony.
+  # Ma pierwszeństwo przed Cusdis i Giscus, a stare komentarze są widoczne zawsze.
+  [params.disqus]
+    shortname = ""
+
+  # Opcjonalne: nowe komentarze bez logowania przez Cusdis (https://cusdis.com).
+  # Wpisz appId ze swojej strony w panelu Cusdis. Bez appId formularz się nie wyświetla.
+  # Ma pierwszeństwo przed Giscus, a stare komentarze są widoczne zawsze.
+  [params.cusdis]
+    appId = ""
+
+  # Opcjonalne: nowe komentarze przez Giscus (komentarze trzymane w GitHub Discussions).
   # Bez "repo" formularz się nie wyświetla, a stare komentarze nadal są widoczne.
   [params.giscus]
-
-
-    #repo = "Tomtramwajowy/tramwajowynew"
-    #repoId = "R_kgDOWAn39g"
-    #category = "Announcements"
-    #categoryId = "DIC_kwDOWAn39s4DMRKE"
+    repo = ""
+    repoId = ""
+    category = ""
+    categoryId = ""

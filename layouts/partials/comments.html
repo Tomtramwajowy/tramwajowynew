@@ -1,4 +1,22 @@
-{{- $slug := .File.ContentBaseName -}}
+{{- $slug := .File.ContentBaseName -}} {{- $list := slice -}} {{- with site.Data.comments }}{{ with index . $slug }}{{ $list = . }}{{ end }}{{ end -}} {{- $c := site.Params.cusdis -}} {{- $g := site.Params.giscus -}} {{- $f := site.Params.disfora -}} {{- $useDisfora := and $f $f.enabled -}} {{- $d := site.Params.disqus -}} {{- $useDisqus := and (not $useDisfora) $d $d.shortname -}} {{- $useCusdis := and (not $useDisfora) (not $useDisqus) $c $c.appId -}} {{- $useGiscus := and (not $useDisfora) (not $useDisqus) (not $useCusdis) $g $g.repo -}} {{ if or $list $useDisfora $useDisqus $useCusdis $useGiscus }}
+{{ if $list }}
+Komentarze ({{ len $list }})
+{{ range $list }}
+{{ .author }}{{ with .reply_to }} → {{ . }}{{ end }} · {{ (time .date).Format "02-01-2006" }}
+{{ .content }}
+
+{{ end }} {{ else }}
+Komentarze
+{{ end }} {{ if $useDisfora }}
+Dodaj komentarz
+{{ else if $useDisqus }}
+Dodaj komentarz
+{{ else if $useCusdis }} {{- /* Cusdis: komentarze bez logowania (pseudonim + e-mail), każdy czeka na Twoje zatwierdzenie. Identyfikator wątku to nazwa wpisu, więc nie zmieni się razem z adresem domeny. */}}
+Dodaj komentarz
+{{ else if $useGiscus }} {{ end }}
+{{ end }}
+
+<!--{{- $slug := .File.ContentBaseName -}}
 {{- $list := slice -}}
 {{- with site.Data.comments }}{{ with index . $slug }}{{ $list = . }}{{ end }}{{ end -}}
 {{- $g := site.Params.giscus -}}
@@ -24,4 +42,4 @@
     data-theme="preferred_color_scheme" data-lang="pl" crossorigin="anonymous" async></script>
   {{ end }}
 </section>
-{{ end }}
+{{ end }}-->

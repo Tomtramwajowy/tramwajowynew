@@ -63,6 +63,10 @@ disableKinds = ["taxonomy"]
  # Opcjonalne: nowe komentarze przez Giscus (komentarze trzymane w GitHub Discussions).
   # Bez "repo" formularz się nie wyświetla, a stare komentarze nadal są widoczne.
   [params.giscus]
+
+  <script defer src="https://comentario.app/comentario.js"></script>
+<comentario-comments></comentario-comments>
+
     repo = "Tomtramwajowy/tramwajowynew"
     repoId = "R_kgDOWAn39g"
     category = "Announcements"

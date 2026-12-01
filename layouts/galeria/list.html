@@ -4,8 +4,8 @@
   {{ with site.Data.galeria }}
   <div class="gallery">
     {{ range . }}
-    {{ $img := resources.Get (printf "galeria/%s" .file) }}
-    {{ if not $img }}{{ errorf "Brak pliku assets/galeria/%s (data/galeria.yaml)" .file }}{{ end }}
+    {{ $img := or (resources.Get (printf "galeria/%s" .file)) (resources.Get (printf "uploads/%s" .file)) }}
+    {{ if not $img }}{{ errorf "Brak pliku %s w assets/galeria/ ani static/wp-content/uploads/ (data/galeria.yaml)" .file }}{{ end }}
     {{ $thumb := $img.Fill "400x400 q80" }}
     {{ $big := $img.Resize "1600x q82" }}
     <a class="tile" href="{{ $big.RelPermalink }}" data-caption="{{ .caption }}">

@@ -11,6 +11,16 @@
       {{ .Content }}
     </div>
     <div class="sig">Opublikowano {{ .Date.Format "02-01-2006" }}</div>
+    {{ with site.GetPage "/posts" }}
+    {{ $older := .Pages.Prev $.Page }}
+    {{ $newer := .Pages.Next $.Page }}
+    {{ if or $older $newer }}
+    <nav class="postnav" aria-label="Nawigacja między wpisami">
+      {{ with $older }}<a class="prev" href="{{ .RelPermalink }}"><small>← Poprzedni wpis</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{ with $newer }}<a class="next" href="{{ .RelPermalink }}"><small>Następny wpis →</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    </nav>
+    {{ end }}
+    {{ end }}
     {{ partial "comments.html" . }}
   </article>
 </main>

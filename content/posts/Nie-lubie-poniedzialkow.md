@@ -1,5 +1,5 @@
 ---
-title: "Ne lubię Poniedziałków"
+title: "Nie lubię Poniedziałków"
 date: 2026-12-01T08:00:00
 category: ["W Irlandii"]
 tag: ["wypadek", "tramwaj"]

@@ -27,6 +27,35 @@ disableKinds = ["taxonomy"]
 [markup.goldmark.renderer]
   unsafe = true   # wpisy z WordPressa mogą zawierać surowy HTML (np. osadzone filmy)
 
+# Zdjęcia leżą w jednym miejscu: static/wp-content/uploads/. Hugo udostępnia ten folder
+# także galerii (jako assets/uploads), żeby nie trzeba było trzymać kopii w dwóch miejscach.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "static/wp-content/uploads"
+    target = "assets/uploads"
+  
+
 [outputs]
   home = ["HTML", "RSS"]
 

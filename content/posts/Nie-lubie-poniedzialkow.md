@@ -6,7 +6,7 @@ tag: ["wypadek", "tramwaj"]
 ---
 
 A kto lubi ? 
-Budzik rano zadzwonił o 6.12. W pracy miałem być 6.41 więc mnóstwo czasu. Podczas mycia zębów włączyłem telefon ( na noc jest odłączony od "świata" ) i pierwsze co mi się pokazało to informacja z jednego z portali społecznościowych, że na linii czerwonej są utrudnienia z powodu wypadku. No, to się poniedziałek dobrze zaczął. Sprawdziłem zaraz odjazdy z mojego przystanku z pod domu i się okazało , że do pracy muszę jechać autem , bo nie zdążę. 
+Budzik rano zadzwonił o 6:12. W pracy miałem być 6:41 więc mnóstwo czasu. Podczas mycia zębów włączyłem telefon ( na noc jest odłączony od "świata" ) i pierwsze co mi się pokazało to informacja z jednego z portali społecznościowych, że na linii czerwonej są utrudnienia z powodu wypadku. No, to się poniedziałek dobrze zaczął. Sprawdziłem zaraz odjazdy z mojego przystanku z pod domu i się okazało , że do pracy muszę jechać autem , bo nie zdążę. 
 
    Pogoda dziś nie rozpieszczała , wiatr , deszcz , w sumie to normalna zima w Irlandii 🤣.
    Podpisałem się na liście obecności, zacząłem szukać mojego rozkładu i się okazało , że ktoś go zabrał. Na szczęście udało mi się znaleźć motorniczą, która pomyliła swoją służbę . Przygotowała dla mnie wóz , co mnie ucieszyło . Niestety "gapowe" się płaci i znów musiała odpalać kolejny tramwaj, tym razem ten dobry swój . 

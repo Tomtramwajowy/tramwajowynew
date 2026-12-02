@@ -3,7 +3,7 @@ title: "O mnie"
 ---
 
 
-# O mnie / O blogu
+# O blogu
 
 **Tramwajowy.pl** to moje prywatne archiwum – od 2007 roku notuję tu to, co widzę z kabiny tramwaju. Wcześniej były to notatki z Częstochowy a od ponad 18 z Dublina.
 

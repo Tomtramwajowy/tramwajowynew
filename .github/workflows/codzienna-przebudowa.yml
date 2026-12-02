@@ -1,0 +1,11 @@
+name: Codzienna przebudowa
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+jobs:
+  przebuduj:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Uruchom budowanie w Cloudflare
+        run: curl -X POST "${{ secrets.CF_DEPLOY_HOOK }}"

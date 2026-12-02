@@ -68,14 +68,18 @@ disableKinds = ["taxonomy"]
     name = "Galeria"
     url = "/galeria/"
     weight = 2
+   [[menus.main]]
+    name = "O mnie"
+    url = "/o-mnie/"
+    weight = 3
   [[menus.main]]
     name = "Kontakt"
     url = "/kontakt/"
-    weight = 3
+    weight = 4
   [[menus.main]]
     name = "Polityka cookies"
     url = "/polityka-cookies/"
-    weight = 4
+    weight = 5
 
 [params]
   tagline   = "Sygnał do odjazdu podrywa nawet paralityka do biegu"

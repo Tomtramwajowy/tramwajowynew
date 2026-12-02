@@ -1,6 +1,6 @@
 ---
 title: "Zmiany"
-date: 2026-12-02T20:00:00
+date: 2026-12-02T21:00:00
 category: ["W Irladnii"]
 tag: []
 ---

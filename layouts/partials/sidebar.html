@@ -9,6 +9,38 @@
     </ul>
   </nav>
 
+  {{ with site.Params.ostatnieKomentarze }}{{ with .url }}
+  <section class="box" id="rc-box" hidden>
+    <h3>{{ $icon }}Ostatnie komentarze</h3>
+    <ul class="rc" id="rc-list"></ul>
+  </section>
+  <script>
+    (function () {
+      var box = document.getElementById('rc-box'), list = document.getElementById('rc-list');
+      if (!box || !list || !window.fetch) return;
+      fetch({{ . }}).then(function (r) { return r.json(); }).then(function (items) {
+        if (!items || !items.length) return;
+        items.slice(0, 3).forEach(function (c) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = c.page_url;
+          var who = document.createElement('b');
+          who.textContent = c.author;
+          var txt = document.createElement('span');
+          txt.className = 'rc-text';
+          txt.textContent = '\u201E' + c.text + '\u201D';
+          var on = document.createElement('span');
+          on.className = 'rc-on';
+          on.textContent = 'w: ' + (c.title || 'wpis');
+          a.appendChild(who); a.appendChild(txt); a.appendChild(on);
+          li.appendChild(a); list.appendChild(li);
+        });
+        box.hidden = false;
+      }).catch(function () {});
+    })();
+  </script>
+  {{ end }}{{ end }}
+
   {{ with site.Data.galeria }}
   <section class="box">
     <h3>{{ $icon }}Z galerii</h3>

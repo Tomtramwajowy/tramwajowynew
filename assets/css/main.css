@@ -291,3 +291,12 @@ dialog#lb p { margin: 10px 0 0; }
 .postnav small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-bottom: 3px; }
 .postnav .next { text-align: right; margin-left: auto; }
 @media (max-width: 560px) { .postnav { flex-direction: column; } .postnav a { max-width: none; } .postnav .next { text-align: left; } }
+
+/* ostatnie komentarze */
+.rc { list-style: none; margin: 0; padding: 0; }
+.rc li + li { border-top: 1px solid var(--line); }
+.rc a { display: block; padding: 10px 0; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.4; }
+.rc a:hover .rc-on { color: var(--accent); }
+.rc b { display: block; font-size: 13px; }
+.rc .rc-text { display: block; margin-top: 2px; }
+.rc .rc-on { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }

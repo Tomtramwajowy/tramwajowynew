@@ -116,3 +116,6 @@ disableKinds = ["taxonomy"]
     repoId = ""
     category = ""
     categoryId = ""
+
+    [params.ostatnieKomentarze]
+  url = "https://komentarze.tramwajowy.workers.dev"

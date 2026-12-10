@@ -300,3 +300,12 @@ dialog#lb p { margin: 10px 0 0; }
 .rc b { display: block; font-size: 13px; }
 .rc .rc-text { display: block; margin-top: 2px; }
 .rc .rc-on { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+/* telefon: długie słowa, osadzone filmy i tabele nie mogą poszerzać strony */
+.content { min-width: 0; }
+.body { overflow-wrap: anywhere; }
+.body iframe, .body video, .body embed, .body object { max-width: 100%; }
+.body iframe { height: auto; aspect-ratio: 16 / 9; }
+.body table { display: block; max-width: 100%; overflow-x: auto; }
+.body pre { max-width: 100%; overflow-x: auto; }
+.body img { max-width: 100%; height: auto; }

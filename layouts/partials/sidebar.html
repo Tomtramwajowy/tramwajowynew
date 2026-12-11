@@ -61,7 +61,7 @@
         var my = ++seq;
         fetch(api + '?stop=' + encodeURIComponent(sel.value)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
           if (my !== seq) return;
-          var out = (d.trams || []).slice(0, 3).map(function (t) { return row(t.destination, t.mins === 0 ? 'DUE' : t.mins + ' min'); });
+          var out = (d.trams || []).slice(0, 5).map(function (t) { return row(t.destination, t.mins === 0 ? 'DUE' : t.mins + ' min'); });
           if (!out.length) out = [row('Brak tramwajów', '')];
           show(out, d.message);
         }).catch(function () { if (my === seq) show([row('Brak danych', '')], ''); });

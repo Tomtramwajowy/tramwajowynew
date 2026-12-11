@@ -330,3 +330,9 @@ dialog#lb p { margin: 10px 0 0; }
 .pid-due { white-space: nowrap; font-weight: 700; }
 .pid-msg { margin: 8px 0 0; font-size: 12px; line-height: 1.35; color: #8fae14; text-transform: none; }
 .pid-src { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+
+/* odjazdy Luas: przełącznik kierunku */
+.pid-dirs { display: flex; gap: 6px; margin-top: 8px; }
+.pid-dirs button { flex: 1 1 0; background: #000; color: #8fae14; border: 1px solid #3a4508; border-radius: 4px; padding: 5px 2px; font: inherit; font-size: 11px; letter-spacing: 0; white-space: nowrap; text-transform: uppercase; cursor: pointer; }
+.pid-dirs button[aria-pressed="true"] { background: #c6f31b; color: #000; border-color: #c6f31b; font-weight: 700; }
+.pid-dirs button:focus-visible { outline: 2px solid #c6f31b; outline-offset: 1px; }

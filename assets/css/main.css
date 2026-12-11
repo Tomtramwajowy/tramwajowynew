@@ -309,3 +309,15 @@ dialog#lb p { margin: 10px 0 0; }
 .body table { display: block; max-width: 100%; overflow-x: auto; }
 .body pre { max-width: 100%; overflow-x: auto; }
 .body img { max-width: 100%; height: auto; }
+
+/* odjazdy Luas: wyświetlacz peronowy */
+.pid { background: #000; border-radius: 6px; padding: 12px 14px; font-family: "Courier New", ui-monospace, monospace; color: #c6f31b; }
+.pid select { width: 100%; background: #000; color: #c6f31b; border: 1px solid #5d7010; border-radius: 4px; padding: 6px 8px; font: inherit; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.pid select:focus-visible { outline: 2px solid #c6f31b; outline-offset: 1px; }
+.pid-rows { list-style: none; margin: 10px 0 0; padding: 0; }
+.pid-rows li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px dashed #3a4508; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
+.pid-rows li:first-child { border-top: 0; }
+.pid-dest { overflow-wrap: anywhere; }
+.pid-due { white-space: nowrap; font-weight: 700; }
+.pid-msg { margin: 8px 0 0; font-size: 12px; line-height: 1.35; color: #8fae14; text-transform: none; }
+.pid-src { margin: 8px 0 0; font-size: 11px; color: var(--muted); }

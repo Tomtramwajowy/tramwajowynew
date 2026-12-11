@@ -1,45 +1,5 @@
 {{- $icon := `<svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46.25" fill="none" stroke="currentColor" stroke-width="7.5"/><rect x="27" y="26.5" width="46.3" height="7.7" rx="3.5" fill="currentColor"/><rect x="45.6" y="30" width="9.2" height="48.6" rx="4" fill="currentColor"/></svg>` | safeHTML }}
-<aside class="side">
-
-  <nav class="box menubox" aria-label="Menu">
-    <h3>{{ $icon }}Menu</h3>
-    <ul class="menu">
-      {{ range site.Menus.main }}{{ if ne .Name "Polityka cookies" }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>
-      {{ end }}{{ end }}
-    </ul>
-  </nav>
-
-  {{ with site.Params.ostatnieKomentarze }}{{ with .url }}
-  <section class="box" id="rc-box" hidden>
-    <h3>{{ $icon }}Ostatnie komentarze</h3>
-    <ul class="rc" id="rc-list"></ul>
-  </section>
-  <script>
-    (function () {
-      var box = document.getElementById('rc-box'), list = document.getElementById('rc-list');
-      if (!box || !list || !window.fetch) return;
-      fetch({{ . }}).then(function (r) { return r.json(); }).then(function (items) {
-        if (!items || !items.length) return;
-        items.slice(0, 3).forEach(function (c) {
-          var li = document.createElement('li');
-          var a = document.createElement('a');
-          a.href = c.page_url;
-          var who = document.createElement('b');
-          who.textContent = c.author;
-          var txt = document.createElement('span');
-          txt.className = 'rc-text';
-          txt.textContent = '\u201E' + c.text + '\u201D';
-          var on = document.createElement('span');
-          on.className = 'rc-on';
-          on.textContent = 'w: ' + (c.title || 'wpis');
-          a.appendChild(who); a.appendChild(txt); a.appendChild(on);
-          li.appendChild(a); list.appendChild(li);
-        });
-        box.hidden = false;
-      }).catch(function () {});
-    })();
-  </script>
-  {{ end }}{{ end }}
+<aside class="side side-left" aria-label="Galeria i odjazdy">
 
   {{ with site.Data.galeria }}
   <section class="box">
@@ -112,6 +72,50 @@
       });
       load();
       setInterval(function () { if (!document.hidden) load(); }, 30000);
+    })();
+  </script>
+  {{ end }}{{ end }}
+
+</aside>
+
+<aside class="side side-right">
+
+  <nav class="box menubox" aria-label="Menu">
+    <h3>{{ $icon }}Menu</h3>
+    <ul class="menu">
+      {{ range site.Menus.main }}{{ if ne .Name "Polityka cookies" }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>
+      {{ end }}{{ end }}
+    </ul>
+  </nav>
+
+  {{ with site.Params.ostatnieKomentarze }}{{ with .url }}
+  <section class="box" id="rc-box" hidden>
+    <h3>{{ $icon }}Ostatnie komentarze</h3>
+    <ul class="rc" id="rc-list"></ul>
+  </section>
+  <script>
+    (function () {
+      var box = document.getElementById('rc-box'), list = document.getElementById('rc-list');
+      if (!box || !list || !window.fetch) return;
+      fetch({{ . }}).then(function (r) { return r.json(); }).then(function (items) {
+        if (!items || !items.length) return;
+        items.slice(0, 3).forEach(function (c) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = c.page_url;
+          var who = document.createElement('b');
+          who.textContent = c.author;
+          var txt = document.createElement('span');
+          txt.className = 'rc-text';
+          txt.textContent = '\u201E' + c.text + '\u201D';
+          var on = document.createElement('span');
+          on.className = 'rc-on';
+          on.textContent = 'w: ' + (c.title || 'wpis');
+          a.appendChild(who); a.appendChild(txt); a.appendChild(on);
+          li.appendChild(a); list.appendChild(li);
+        });
+        box.hidden = false;
+      }).catch(function () {});
     })();
   </script>
   {{ end }}{{ end }}

@@ -75,7 +75,7 @@
 
   /* layout */
   .layout {
-   display: grid;
+    display: grid;
     grid-template-columns: 250px minmax(0, 1fr) 280px;
     grid-template-areas: "left content right";
     gap: 36px;
@@ -84,7 +84,10 @@
   }
 
   /* sidebar */
-  aside.side { display: grid; gap: 22px; position: sticky; top: 16px; }
+  .layout > .content { grid-area: content; }
+  aside.side-left { grid-area: left; }
+  aside.side-right { grid-area: right; }
+  aside.side { display: grid; gap: 22px; position: sticky; top: 16px; align-content: start; }
   .box {
     background: var(--paper);
     border: 1px solid var(--line);
@@ -244,8 +247,13 @@
   footer.site .fl svg { width: 26px; height: 26px; color: var(--accent); }
   footer.site .fl img { width: 26px; height: 26px; border-radius: 50%; }
 
+  /* średnie ekrany: treść i prawa kolumna, a lewa (galeria, Luas) pod prawą */
+  @media (max-width: 1179px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "content right" "content left"; gap: 30px 40px; }
+    aside.side-left { position: static; }
+  }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; gap: 30px; padding-block: 26px 60px; }
+    .layout { grid-template-columns: 1fr; grid-template-areas: "content" "left" "right"; gap: 30px; padding-block: 26px 60px; }
     aside.side { position: static; }
     .box.menubox { display: none; }
     nav.top { display: flex; }
@@ -318,7 +326,7 @@ dialog#lb p { margin: 10px 0 0; }
 .pid-rows { list-style: none; margin: 10px 0 0; padding: 0; }
 .pid-rows li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px dashed #3a4508; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
 .pid-rows li:first-child { border-top: 0; }
-.pid-dest { overflow-: anywhere; }
-.pid-due { white-space: no; font-weight: 700; }
+.pid-dest { overflow-wrap: anywhere; }
+.pid-due { white-space: nowrap; font-weight: 700; }
 .pid-msg { margin: 8px 0 0; font-size: 12px; line-height: 1.35; color: #8fae14; text-transform: none; }
 .pid-src { margin: 8px 0 0; font-size: 11px; color: var(--muted); }

@@ -56,6 +56,66 @@
   </section>
   {{ end }}
 
+  {{ with site.Params.luas }}{{ with .url }}
+  <section class="box luas-box" id="luas-box">
+    <h3>{{ $icon }}Odjazdy Luas</h3>
+    <div class="pid" id="pid">
+      <div class="pid-top">
+        <select id="pid-stop" aria-label="Przystanek Luas">
+          <option value="TAL">Tallaght</option>
+          <option value="SAG">Saggart</option>
+          <option value="BEL" selected>Belgard</option>
+          <option value="RED">Red Cow</option>
+          <option value="HEU">Heuston</option>
+          <option value="ABB">Abbey Street</option>
+          <option value="CON">Connolly</option>
+          <option value="TPT">The Point</option>
+        </select>
+      </div>
+      <ol class="pid-rows" id="pid-rows" aria-live="polite">
+        <li><span class="pid-dest">Ładowanie…</span><span class="pid-due"></span></li>
+      </ol>
+      <p class="pid-msg" id="pid-msg"></p>
+    </div>
+    <p class="pid-src">Dane: Luas / TII, CC BY 4.0</p>
+  </section>
+  <script>
+    (function () {
+      var api = {{ . }};
+      var sel = document.getElementById('pid-stop'), rows = document.getElementById('pid-rows'), msg = document.getElementById('pid-msg');
+      if (!sel || !rows || !window.fetch) return;
+      try { var saved = localStorage.getItem('luasStop'); if (saved && sel.querySelector('option[value="' + saved + '"]')) sel.value = saved; } catch (e) {}
+      function row(dest, due) {
+        var li = document.createElement('li');
+        var a = document.createElement('span'); a.className = 'pid-dest'; a.textContent = dest;
+        var b = document.createElement('span'); b.className = 'pid-due'; b.textContent = due;
+        li.appendChild(a); li.appendChild(b); return li;
+      }
+      function show(list, note) {
+        rows.textContent = '';
+        list.forEach(function (li) { rows.appendChild(li); });
+        msg.textContent = note || '';
+      }
+      var seq = 0;
+      function load() {
+        var my = ++seq;
+        fetch(api + '?stop=' + encodeURIComponent(sel.value)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+          if (my !== seq) return;
+          var out = (d.trams || []).slice(0, 3).map(function (t) { return row(t.destination, t.mins === 0 ? 'DUE' : t.mins + ' min'); });
+          if (!out.length) out = [row('Brak tramwajów', '')];
+          show(out, d.message);
+        }).catch(function () { if (my === seq) show([row('Brak danych', '')], ''); });
+      }
+      sel.addEventListener('change', function () {
+        try { localStorage.setItem('luasStop', sel.value); } catch (e) {}
+        load();
+      });
+      load();
+      setInterval(function () { if (!document.hidden) load(); }, 30000);
+    })();
+  </script>
+  {{ end }}{{ end }}
+
   {{ with site.Params.polecane }}
   <section class="box">
     <h3>{{ $icon }}Czytam i polecam</h3>

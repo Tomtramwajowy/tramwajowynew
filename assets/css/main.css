@@ -319,20 +319,23 @@ dialog#lb p { margin: 10px 0 0; }
 .body pre { max-width: 100%; overflow-x: auto; }
 .body img { max-width: 100%; height: auto; }
 
-/* odjazdy Luas: wyświetlacz peronowy */
-.pid { background: #000; border-radius: 6px; padding: 12px 14px; font-family: "Courier New", ui-monospace, monospace; color: #c6f31b; }
-.pid select { width: 100%; background: #000; color: #c6f31b; border: 1px solid #5d7010; border-radius: 4px; padding: 6px 8px; font: inherit; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
-.pid select:focus-visible { outline: 2px solid #c6f31b; outline-offset: 1px; }
-.pid-rows { list-style: none; margin: 10px 0 0; padding: 0; }
-.pid-rows li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px dashed #3a4508; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
-.pid-rows li:first-child { border-top: 0; }
-.pid-dest { overflow-wrap: anywhere; }
-.pid-due { white-space: nowrap; font-weight: 700; }
-.pid-msg { margin: 8px 0 0; font-size: 12px; line-height: 1.35; color: #8fae14; text-transform: none; }
-.pid-src { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
-
-/* odjazdy Luas: przełącznik kierunku */
+/* odjazdy Luas: tablica z klapkami */
+.pid { background: linear-gradient(#36383b, #232527); border: 3px solid #4b4e52; border-radius: 6px; padding: 10px; color: #fff; font-family: "Courier New", ui-monospace, monospace; }
+.pid select { width: 100%; background: #17181a; color: #ffd23f; border: 1px solid #4b4e52; border-radius: 4px; padding: 6px 8px; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pid select:focus-visible, .pid-dirs button:focus-visible { outline: 2px solid #ffd23f; outline-offset: 1px; }
 .pid-dirs { display: flex; gap: 6px; margin-top: 8px; }
-.pid-dirs button { flex: 1 1 0; background: #000; color: #8fae14; border: 1px solid #3a4508; border-radius: 4px; padding: 5px 2px; font: inherit; font-size: 11px; letter-spacing: 0; white-space: nowrap; text-transform: uppercase; cursor: pointer; }
-.pid-dirs button[aria-pressed="true"] { background: #c6f31b; color: #000; border-color: #c6f31b; font-weight: 700; }
-.pid-dirs button:focus-visible { outline: 2px solid #c6f31b; outline-offset: 1px; }
+.pid-dirs button { flex: 1 1 0; background: #17181a; color: #ffd23f; border: 1px solid #4b4e52; border-radius: 4px; padding: 5px 2px; font: inherit; font-size: 11px; letter-spacing: 0; white-space: nowrap; text-transform: uppercase; cursor: pointer; }
+.pid-dirs button[aria-pressed="true"] { background: #ffd23f; color: #000; border-color: #ffd23f; font-weight: 700; }
+.pid-head { display: flex; justify-content: space-between; margin: 12px 1px 6px; color: #ffd23f; font: 700 10px system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.pid-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.pid-rows li { display: flex; justify-content: space-between; align-items: center; gap: 6px; perspective: 240px; }
+.fl { display: inline-flex; gap: 2px; }
+.fl i { position: relative; display: block; width: 10px; height: 21px; line-height: 21px; text-align: center; font-style: normal; font-weight: 700; font-size: 13px; color: #fff;
+  background: linear-gradient(#44464a 0 49%, #1b1c1e 50% 100%); border-radius: 2px; box-shadow: inset 0 0 0 1px #0c0c0d; }
+.fl i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; box-shadow: 0 1px 0 rgba(255,255,255,.07); }
+.fl.mins i { color: #ffd23f; }
+.fl i.flip { animation: pid-flip .3s ease-out both; }
+@keyframes pid-flip { from { transform: rotateX(-90deg); opacity: .2; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fl i.flip { animation: none; } }
+.pid-msg { margin: 10px 0 0; font: 12px/1.35 system-ui, sans-serif; color: #b9bcc0; }
+.pid-src { margin: 8px 0 0; font-size: 11px; color: var(--muted); }

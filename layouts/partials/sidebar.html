@@ -39,9 +39,8 @@
           <button type="button" data-dir="out" aria-pressed="false">Z miasta</button>
         </div>
       </div>
-      <ol class="pid-rows" id="pid-rows" aria-live="polite">
-        <li><span class="pid-dest">Ładowanie…</span><span class="pid-due"></span></li>
-      </ol>
+      <div class="pid-head" aria-hidden="true"><span>Kierunek</span><span>Min</span></div>
+      <ol class="pid-rows" id="pid-rows" aria-live="polite"></ol>
       <p class="pid-msg" id="pid-msg"></p>
     </div>
     <p class="pid-src">Dane: Luas / TII, CC BY 4.0</p>
@@ -60,11 +59,26 @@
         var sd = localStorage.getItem('luasDir'); if (sd === 'in' || sd === 'out') dir = sd;
       } catch (e) {}
       markDir();
-      function row(dest, due) {
+      var DEST = 12, MINS = 3, prev = [];
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function pad(t, n, right) { t = String(t).toUpperCase().slice(0, n); while (t.length < n) t = right ? ' ' + t : t + ' '; return t; }
+      function flaps(text, old, cls) {
+        var wrap = document.createElement('span'); wrap.className = 'fl ' + cls; wrap.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < text.length; i++) {
+          var ch = text.charAt(i), t = document.createElement('i');
+          if (ch === ' ') { t.className = 'blank'; } else { t.textContent = ch; }
+          if (!reduce && old.charAt(i) !== ch) { t.className += ' flip'; t.style.animationDelay = (i * 30) + 'ms'; }
+          wrap.appendChild(t);
+        }
+        return wrap;
+      }
+      function row(dest, due, idx) {
+        var d = pad(dest, DEST, false), m = pad(due, MINS, true), old = prev[idx] || { d: '', m: '' };
         var li = document.createElement('li');
-        var a = document.createElement('span'); a.className = 'pid-dest'; a.textContent = dest;
-        var b = document.createElement('span'); b.className = 'pid-due'; b.textContent = due;
-        li.appendChild(a); li.appendChild(b); return li;
+        li.setAttribute('aria-label', dest + (due ? ', ' + (due === 'DUE' ? 'za chwilę' : due + ' min') : ''));
+        li.appendChild(flaps(d, old.d, 'dest')); li.appendChild(flaps(m, old.m, 'mins'));
+        prev[idx] = { d: d, m: m };
+        return li;
       }
       function show(list, note) {
         rows.textContent = '';
@@ -76,10 +90,10 @@
         var my = ++seq;
         fetch(api + '?stop=' + encodeURIComponent(sel.value) + (dir ? '&dir=' + dir : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
           if (my !== seq) return;
-          var out = (d.trams || []).slice(0, 5).map(function (t) { return row(t.destination, t.mins === 0 ? 'DUE' : t.mins + ' min'); });
-          if (!out.length) out = [row('Brak tramwajów', '')];
+          var out = (d.trams || []).slice(0, 5).map(function (t, i) { return row(t.destination, t.mins === 0 ? 'DUE' : String(t.mins), i); });
+          if (!out.length) { prev = []; out = [row('Brak kursów', '', 0)]; }
           show(out, d.message);
-        }).catch(function () { if (my === seq) show([row('Brak danych', '')], ''); });
+        }).catch(function () { if (my === seq) prev = []; show([row('Brak danych', '', 0)], ''); });
       }
       sel.addEventListener('change', function () {
         try { localStorage.setItem('luasStop', sel.value); } catch (e) {}

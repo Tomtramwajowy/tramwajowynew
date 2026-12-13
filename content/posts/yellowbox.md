@@ -14,4 +14,4 @@ Niestety jeśli skrzyżowanie jest zablokowane przez delikwenta to musimy się z
    Po pierwszym mandacie , zaczynasz szanować przestrzeń innych . 
   W Dublinie też mamy taką kamerę, jedną 🤣. 
 A tak w praktyce wygląda blokowanie skrzyżowania i innych uczestników ruchu, w tym wypadku mój wóz. 
-![YellowBox](/wp-content/uploads/yellowbox.jpg)
+![YellowBox](static/wp-content/uploads/yellowbox.jpg)

@@ -1,6 +1,6 @@
 ---
 title: "Myjka"
-date: 2026-12-16T20:00:00
+date: 2026-12-15T20:00:00
 category: ["W Irlandii"]
 tag: ["tramwaj"]
 ---

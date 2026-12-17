@@ -1,5 +1,5 @@
 ---
-title: "Hamowanie"
+title: "Świąteczne Hamowanie"
 date: 2026-12-16T20:00:00
 category: ["W Irlandii"]
 tag: ["tramwaj"]
@@ -8,7 +8,7 @@ tag: ["tramwaj"]
 Dawson Street . 
   
       To właśnie tu jest jedno z nielicznych miejsc, gdzie tramwaj jedzie "pod prąd" czyli nie zgodnie z kierunkiem jazdy innych pojazdów. 
-  Podczas wieczorów w weekend jest tam absolutny armagedon jeśli chodzi o ruch - same taksówki i autobusy riksze i pijani łażą wszędzie. To samo dzieje się podczas obecnego szału przedświątecznego. 
+  Podczas wieczorów w weekend jest tam absolutny Armagedon jeśli chodzi o ruch - same taksówki i autobusy riksze i pijani łażą wszędzie. To samo dzieje się podczas obecnego szału przedświątecznego. 
   Przy takim natężeniu ruchu jest naprawdę nietrudno o wypadek.
   
      Tym razem udało się taksówkarzowi, który wyjechał tuż przed przede mnie. Zdążyłem zatrzymać się dosłownie milimetry od jego maski. Musiałem ostro hamować, na szczęście pasażerów było tak dużo, że prawdopodobnie nikt się nie przewrócił.

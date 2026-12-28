@@ -2,46 +2,59 @@
 title: "Polityka cookies"
 ---
 
-**Polityka cookies dla Tramwajowy.pl**
+Ostatnia aktualizacja: 28 grudnia 2026
 
-**1. Informacje ogólne**
+Tramwajowy.pl to prywatny blog. Poniżej opisuję, jakie dane zapisują się w Twojej przeglądarce i które usługi zewnętrzne działają na stronie.
 
-Właściciel serwisu szanuje prywatność użytkowników odwiedzających serwis Tramwajowy.pl. Jak większość wydawców stron, zbieramy adresy IP komputerów odwiedzających nasze strony i niezbędne informacje na temat korzystania z nich, jednak dane te wykorzystujemy tylko i wyłącznie w celach technicznych i administracyjnych. Nie usiłujemy identyfikować użytkowników.
+**1. Dane niezbędne (bez zgody)**
 
-Zgodnie z zapisem art. 18 ust. 6 ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną oraz innych obowiązujących przepisów prawa, możemy zostać zobowiązani do wydania informacji, w tym w szczególności numeru IP komputera, zawartych w logach dostępowych wyłącznie na żądanie uprawnionych na podstawie prawa organów państwa na potrzeby prowadzonych przez nie postępowań.
+Strona zapisuje w przeglądarce kilka drobnych ustawień, żeby działać tak, jak sobie tego życzysz:
 
-**2. Pliki cookie (nazywane potocznie ciasteczkami)**
+- Twoją decyzję o zgodzie na statystyki.
+- Przystanek i kierunek wybrany w wyświetlaczu odjazdów Luas.
 
-Pliki cookie służą twojej przeglądarce internetowej do przechowywania informacji na temat odwiedzanych stron. Dzięki nim możliwe jest m.in. logowanie się na nasze strony czy zapamiętanie wybranych przez użytkownika ustawień strony np. twojego miasta.
+Te ustawienia zostają tylko w Twojej przeglądarce i nigdzie ich nie wysyłam.
 
-Wykorzystanie plików cookie możemy podzielić na:
+**2. Statystyki: Google Analytics (tylko za zgodą)**
 
-2.1 Wyświetlenie zawartości stron internetowych zgodnie z wyborem użytkownika.
+Jeśli klikniesz „Zgadzam się", włączy się Google Analytics. Pokazuje mi, ile osób czyta bloga i które wpisy ich interesują. Google zapisuje wtedy w Twojej przeglądarce pliki cookie (nazwy zaczynają się od `_ga`) i otrzymuje dane o odwiedzinach, m.in. skrócony adres IP i rodzaj urządzenia. Dane przetwarza Google Ireland Limited, a część może trafiać do Stanów Zjednoczonych.
 
-2.2 Utrzymanie sesji użytkownika na stronie internetowej (tylko dla zalogowanych użytkowników).
+Jeśli klikniesz „Nie, dziękuję" albo nie klikniesz nic, Google Analytics nie jest ładowany.
 
-2.3 Tworzenie statystyk. Na podstawie danych o odwiedzaniu stron oraz akcji podejmowanych przez użytkownika, możemy dostosować i ulepszać nasze strony do jego potrzeb, zwracając uwagę na treści jakimi się interesuje oraz mechanizmy z których korzysta.
+Decyzję możesz zmienić w każdej chwili:
 
-2.4 Dostosowanie treści reklamowych do użytkownika. Dzięki nim nie zobaczysz reklam, które nie są przeznaczone dla ciebie i ograniczysz liczbę wyświetlanych ci reklam.
+<p><button type="button" id="cc-reset">Zmień decyzję o statystykach</button></p>
 
-Pliki cookie zapisywane są w Twojej przeglądarce. Przeglądarka pozwala na pełną kontrolę plików cookie. Informację jak kontrolować pliki cookie znajdziesz na stronach producentów przeglądarek oraz w pomocy.
+<script>
+  document.getElementById('cc-reset').addEventListener('click', function () {
+    try { localStorage.removeItem('cookieConsent'); } catch (e) {}
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n.indexOf('_ga') === 0) {
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + location.hostname.replace(/^www\./, '');
+      }
+    });
+    location.reload();
+  });
+</script>
 
-**3. Rodzaje plików cookie**
+**3. Komentarze: Disfora**
 
-3.1 Niezbędne do prawidłowego działania stron
+Komentarze pod wpisami obsługuje zewnętrzna usługa Disfora (disfora.com). Jeśli napiszesz komentarz, Disfora przetwarza jego treść, podany pseudonim oraz dane techniczne (np. adres IP). Komentarze oczekują na moje zatwierdzenie. Disfora może też zapisywać w przeglądarce dane potrzebne do działania komentarzy, np. gdy się zalogujesz. Szczegóły znajdziesz w polityce prywatności Disfory.
 
-Umożliwiają korzystanie z usług takich jak logowanie, głosowanie w listach przebojów, sondach i plebiscytach. Pliki te wykorzystywane są też przez mechanizmy zabezpieczające dostęp do wyżej wymienionych funkcjonalności.
+**4. Odjazdy Luas**
 
-3.2 Obsługujące funkcjonalności stron
+Wyświetlacz odjazdów pobiera dane z publicznego interfejsu Luas (Transport Infrastructure Ireland) przez moją małą usługę na Cloudflare. Przy każdym odświeżeniu do tej usługi trafia adres IP, ale nie zapisuję go ani nie używam.
 
-Umożliwiają zapamiętanie wyborów użytkownika takich jak wyświetlane podstron miejskich, wyświetlanie prognozy pogody dla wybranego miasta, zmiana wielkości czcionek użytych w serwisie, ustawienie głośności playera.
+**5. Hosting**
 
-3.3 Poprawiające działanie i wydajność strony
+Stronę udostępnia Cloudflare. Jak każdy serwer, zapisuje on w logach technicznych adresy IP odwiedzających, m.in. w celu ochrony przed atakami. Blog nie ma reklam, a linki do Facebooka i Instagrama to zwykłe odnośniki. Nic z tych serwisów nie ładuje się na stronie, dopóki w nie nie klikniesz.
 
-Zbierają informacje o sposobie korzystania z serwisów i jego funkcjonalności.
+**6. Jak zarządzać plikami cookie**
 
-3.4 Sterujące wyświetlaniem reklam
+Pliki cookie możesz w każdej chwili usunąć lub zablokować w ustawieniach przeglądarki. Pamiętaj, że po usunięciu danych strony zapytam Cię o zgodę ponownie.
 
-Pozwalają przechować informację o oglądanych reklamach i ograniczyć częstotliwość ich pokazywania i ich zawartość do preferencji użytkownika.
+**7. Kontakt**
 
-Jeżeli chcesz zmienić ustawienia swoich plików zmień ustawienia przeglądarki, z której korzystasz.
+Pytania dotyczące prywatności możesz przesłać przez stronę [Kontakt](/kontakt/).

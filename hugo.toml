@@ -122,3 +122,6 @@ disableKinds = ["taxonomy"]
 
   [params.luas]
   url = "https://luas.tramwajowy.workers.dev/"
+
+  [params.analytics]
+  id = "G-R6FPGZMEX4"

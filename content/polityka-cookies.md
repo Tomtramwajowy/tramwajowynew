@@ -58,3 +58,7 @@ Pliki cookie możesz w każdej chwili usunąć lub zablokować w ustawieniach pr
 **7. Kontakt**
 
 Pytania dotyczące prywatności możesz przesłać przez stronę [Kontakt](/kontakt/).
+
+**8. Google Analytics w panelu redakcyjnym**
+
+Po wyrażeniu zgody przez właściciela konta Google prywatny panel redakcyjny pobiera zbiorcze raporty o ruchu na Tramwajowy.pl. Dostęp służy wyłącznie do odczytu. Raporty są widoczne po zalogowaniu do panelu. Serwer przechowuje poświadczenie Google w prywatnym katalogu i używa go do odświeżania dostępu. Zgodę można cofnąć w [ustawieniach konta Google](https://myaccount.google.com/connections). W sprawie usunięcia zapisanych poświadczeń można napisać na `tramwajowy@gmail.com`.
